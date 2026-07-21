@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <title>Computer Graphic</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="custom.css" />
+</head>
+
+<body>
+  <header class="page-header" id="page-header">
+    <h1>Фрактали</h1>
+  </header>
+
+
+
+  <main>
+    <div class="container-settings">
+      <img src="img/download.png" alt="Save" id="download-btn" onclick="SaveFractal()">
+    </div>
+
+    <div class="canvas-container " id="zoom">
+      <canvas id="canvas-board"> </canvas>
+      <canvas id="canvas-board-alg"> </canvas>
+    </div>
+
+
+
+    <div class="wrapper">
+      <div class="container-pages">
+        <button class="buttons button-page active-page" id="geoBtn">Геометричні</button>
+        <button class="buttons button-page" id="algBtn">Алгебраїчні</button>
+      </div>
+
+      <div class="container" id="geometry-settings">
+
+        <div class="input-container">
+          <h2>Крива Гільберта-Пеано</h2>
+        </div>
+
+        <div class="input-container">
+
+          <label for="nInput" class="label">Кількість ітерацій: </label>
+          <input class="numberInput" type="number" min="1" max="10" id="nInput" value="4">
+
+        </div>
+
+
+        <div class="input-container">
+          <label for="lineGenerator" class="label">Лінія генератор:</label>
+          <select id="lineGenerator" class="select">
+            <option value="default">Базовий</option>
+            <option value="circle">Півколо</option>
+          </select>
+        </div>
+
+        <div id="edit-lines-container">
+          <div class="input-container">
+
+            <label for="edit-line" class="label">Спотворення: </label>
+            <input class="slider" type="range" id="edit-line" min="-20" max="20" step="0.5" value="0">
+
+          </div>
+        </div>
+
+        <div id="direction-circle-container">
+          <div class="input-container">
+            <label for=""></label>
+
+            <div>
+              <input type="checkbox" class="custom-checkbox" id="direction-circle">
+              <label for="direction-circle" style="font-size: 12px;">Змінити напрямок</label>
+
+            </div>
+
+
+
+
+          </div>
+        </div>
+
+        <br>
+
+        <div class="input-container">
+
+          <label for="sizeLineSlider" class="label">Ширина ліній: </label>
+          <input class="slider" type="range" id="sizeLineSlider" min="1" max="30" step="1" value="3">
+
+        </div>
+
+        <div class="input-container">
+
+          <label for="colorSelector" class="label">Колір лінії: </label>
+          <input type="color" class="color-selector" id="colorSelector" value="#ff9000">
+          <!-- <input class="slider" type="range" id="colorSlider" min="0" max="360" step="10" value="0"> -->
+
+        </div>
+
+        <div class="input-container">
+
+          <label for="colorBack" class="label">Колір фону: </label>
+          <input type="color" class="color-selector" id="colorBack" value="#ffffff">
+          <!-- <input class="slider" type="range" id="colorSlider" min="0" max="360" step="10" value="0"> -->
+
+        </div>
+
+        <div class="input-container">
+
+          <label for="scaleSlider" class="label">Scale: </label>
+          <input class="slider" type="range" id="scaleSlider" min="0.5" max="2" step="0.1" value="1">
+
+        </div>
+
+        <div class="input-container">
+          <label for="rotate-container" class="label">Поворот:</label>
+          <div id="rotate-container">
+            <button id="rotateLeft" class="buttons-orange">⟲ -90°</button>
+            <button id="rotateRight" class="buttons-orange">⟳ +90°</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div  id="algebraic-settings">
+
+        <div class="container">
+          
+        <div class="input-container">
+          <h2>Алгебраїчні фрактали</h2>
+        </div>
+
+        <div class="input-container">
+          <label for="fractalType" class="label">Тип фракталу:</label>
+          <select id="fractalType" class="select">
+            <option value="maldenbrot">Мальденброта(z^2+c)</option>
+            <option value="baseJulia">Жулія(z+c)</option>
+            <option value="sinZmulC">sin(z) * c </option>
+            <option value="sinZplusC">sin(z) + c (Жулія) </option>
+            <option value="m-sinZplusC">sin(z) + c (М)</option>
+            <option value="sinhZplusC" selected>sh(z) + c (Жулія) </option>
+            <option value="m-sinhZplusC" >sh(z) + c (M) </option>
+          </select>
+        </div>
+
+        <div class="input-container">
+          <label for="maxIter" class="label">Кількість ітерацій(max):</label>
+          <input class="numberInput" type="number" name="" id="maxIter" min="1" max="1000" value="100">
+        </div>
+
+        <div class="input-container">
+          <label for="condition-stop" class="label">Умова завершення: </label>
+          <input class="numberInput" type="number" name="" id="condition-stop" min="2" max="100" value="4">
+        </div>
+
+        <div class="input-container">
+          <label for="fractalScheme" class="label">Палітра:</label>
+          <select id="fractalScheme" class="select">
+            <option value="rainbow">Rainbow</option>
+            <option value="sunWinter">SunWinter</option>
+            <option value="cherry">Cherry</option>
+            <option value="orange">SunOrange</option>
+            <option value="frozenPink">FrozenPink</option>
+            <option value="lazure">Lazure</option>
+            <option value="spring">Spring</option>
+            <option value="candy">Candy</option>
+            <option value="darkNeon">DarkNeon</option>
+            <option value="grey">Grey</option>
+
+          </select>
+        </div>
+
+        <div id="color-neon-container">
+          <div class="input-container">
+
+            <label for="color-neon-slider" class="label">Колір: </label>
+            <input class="slider" type="range" id="color-neon-slider" min="0" max="360" step="10" value="150">
+
+          </div>
+        </div>
+
+        <div id="c-input-container">
+
+          <div class="input-container">
+            <label for="fractalType" class="label">Значення С:</label>
+            <div id="constant-container">
+              <input class="numberInput c-input" type="number" name="" id="c-real" value="0" step="0.1">
+              +
+              <input class="numberInput c-input" type="number" name="" id="c-image" value="0" step="0.1"> i
+            </div>
+          </div>
+
+
+        </div>
+
+        <br>
+        <div class="input-container btn-container">
+
+          <button class="buttons" id="reset-btn" onclick="Reset()"> Відновити </button>
+          <button class="buttons buttons-orange " id="draw-btn" onclick="DrawFractalAlgebraic()"> Намалювати </button>
+
+        </div>
+
+
+
+
+
+        </div>
+
+
+
+
+
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+
+
+  </main>
+</body>
+
+<script src="index.js"></script>
+<script src="scale.js"></script>
+<script src="navigation.js"></script>
+<script src="algebra_fractals.js"></script>
+
+</html>

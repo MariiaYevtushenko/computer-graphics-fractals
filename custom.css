@@ -1,0 +1,364 @@
+/* Основні стилі слайдера */
+:root {
+    --black: #0a0a0a;
+    --dark-teracot:  #d7543f;
+    --teracot: #ed624e;
+    --light-teracot: #f97c69;
+
+    --light-pistachia: #b0d6c1;
+    --pistachia: #95b8a4;
+    --dark-pistachia: #7fa08e;
+    --superdark-pistachia: #697d72;
+    --grey: #e1e1da;
+    --white: #fefefe;
+  }
+
+
+/* Основні стилі слайдера */
+.slider {
+    -webkit-appearance: none; /* Вимикаємо стандартний стиль на Webkit-браузерах */
+  
+    height: 8px; /* Висота слайдера */
+    background: var(--light-teracot); /* Легкий фон слайдера */
+    border-radius: 5px; /* Округлені краї */
+    outline: none; /* Прибираємо обведення по замовчуванню */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Легка тінь для слайдера */
+    transition: background 0.3s ease, box-shadow 0.3s ease; /* Плавний перехід для фону і тіні */
+}
+
+/* Слайдер при наведенні */
+.slider:hover {
+    background: var(--teracot); /* Трохи темніший колір на hover */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15); /* Збільшена тінь при наведенні */
+}
+
+/* Стилі для повзунка (thumb) */
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none; /* Вимикаємо стандартний стиль на Webkit-браузерах */
+    appearance: none;
+    width: 20px; /* Ширина повзунка */
+    height: 20px; /* Висота повзунка */
+    background: var(--dark-teracot); /* Темний колір повзунка */
+    border-radius: 50%; /* Круглий повзунок */
+    cursor: pointer; /* Курсор "палець" */
+    transition: background 0.3s ease, transform 0.1s ease, box-shadow 0.2s ease; /* Плавний перехід */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Легка тінь для повзунка */
+}
+
+/* Слайдер при активному стані */
+.slider:active::-webkit-slider-thumb {
+    background: var(--teracot); /* Зміна кольору при натисканні */
+    transform: scale(1.1); /* Легке збільшення при натисканні */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Збільшена тінь при натисканні */
+}
+
+/* Стилі для повзунка у Firefox */
+.slider::-moz-range-thumb {
+    width: 20px; /* Ширина повзунка */
+    height: 20px; /* Висота повзунка */
+    background: var(--dark-teracot); /* Темний колір повзунка */
+    border-radius: 50%; /* Круглий повзунок */
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s ease, box-shadow 0.2s ease; /* Плавний перехід */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Легка тінь для повзунка */
+}
+
+/* Слайдер у Firefox при натисканні */
+.slider:active::-moz-range-thumb {
+    background: var(--teracot);
+    transform: scale(1.1); /* Легке збільшення при натисканні */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Збільшена тінь при натисканні */
+}
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+
+
+.buttons {
+    margin: 4px;
+  color: var(--white);
+  background-color: var(--pistachia);
+  border: 2px solid var(--dark-pistachia);
+  padding: 4px;
+  transition: all 0.3s ease; /* Додано плавний перехід */
+}
+
+.button-page{
+    margin: 0;
+}
+
+.buttons:hover {
+  background-color: var(--dark-pistachia);
+  border: 2px solid var(--pistachia);
+  cursor: pointer;
+}
+
+.buttons:active {
+  background-color: var(--pistachia);
+  border: 2px solid var(--light-pistachia);
+}
+
+
+
+.active-page{
+    background-color: var(--superdark-pistachia);
+}
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++*/
+.color-selector {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 130px;
+    height: 30px;
+    border: 2px solid var(--dark-teracot);
+    border-radius: 10px;
+    background-color: transparent;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+/* Chrome, Safari, Edge */
+.color-selector::-webkit-color-swatch-wrapper {
+    padding: 0;
+    border-radius: 4px;
+}
+
+.color-selector::-webkit-color-swatch {
+    border: none;
+    border-radius: 4px;
+}
+
+/* Firefox */
+.color-selector::-moz-color-swatch {
+    border: none;
+    border-radius: 8px;
+}
+
+.color-selector::-moz-focus-inner {
+    border: 0;
+}
+
+/* Hover та active ефекти */
+.color-selector:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transform: scale(1.03);
+}
+
+.color-selector:active {
+    transform: scale(0.97);
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.15);
+}
+
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+.numberInput {
+    width: 120px;
+    padding: 6px 10px;
+    font-size: 16px;
+    color: var(--black);
+    background-color: var(--white);
+    border: 2px solid var(--dark-teracot);
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover */
+.numberInput:hover {
+    background-color: var(--white);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Focus */
+.numberInput:focus {
+    border-color: var(--dark-teracot);
+    box-shadow: 0 0 0 3px rgba(215, 84, 63, 0.3);
+}
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+
+
+.tip {
+    display: block;
+    position: absolute;
+    background: var(--teracot);
+    color: var(--white);
+    padding: 6px 10px;
+    border: 2px solid var(--dark-teracot);
+    max-width: 250px;
+    font-size: 13px;
+    line-height: 1.4;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 8px;
+    z-index: 1001;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tip.show {
+    display: block;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+.tip::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px;
+    border-style: solid;
+    border-color: transparent transparent var(--dark-teracot) transparent;
+}
+
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+
+.radio {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--dark-teracot);
+    border-radius: 50%;
+    background-color: var(--white);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.radio:checked {
+    background-color: var(--teracot);
+    border-color: var(--dark-teracot);
+}
+
+.radio:checked::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--white);
+}
+
+.radio:hover {
+    box-shadow: 0 0 0 4px rgba(215, 84, 63, 0.2);
+}
+
+
+
+
+
+.select {
+    
+    max-width: 220px;
+    width: 145px;
+    padding: 8px 12px;
+    font-size: 16px;
+    color: var(--black);
+    background-color: var(--white);
+    border: 2px solid var(--dark-teracot);
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+  }
+  
+  .select:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  .select:focus {
+    border-color: var(--teracot);
+    box-shadow: 0 0 0 3px rgba(237, 98, 78, 0.3);
+  }
+  
+
+
+
+  /* Зміна стандартного вигляду чекбоксу */
+.custom-checkbox {
+    appearance: none; /* Вимикає стандартний вигляд */
+    -webkit-appearance: none; /* Для Safari */
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--teracot); /* Теракотовий колір рамки */
+    border-radius: 4px;
+    background-color: #fff;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  
+  /* Стиль для чекбоксу, коли він вибраний */
+  .custom-checkbox:checked {
+    background-color: var(--teracot); /* Теракотовий колір */
+    border-color: var(--dark-teracot); /* Темно-теракотовий для рамки */
+  }
+  
+  /* Псевдоелемент для відображення галочки */
+  .custom-checkbox:checked::before {
+    content: '✓'; /* Галочка */
+    position: absolute;
+    top: 0;
+    left: 2px;
+    font-size: 10px;
+    color: white; /* Колір галочки */
+  }
+  
+
+  
+.c-input{
+    width: 50px;
+}
+
+
+#draw-btn, #reset-btn{
+    height: 40px;
+    width: 140px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.btn-container{
+    justify-content: flex-end;
+}
+.error-input {
+    border: 3px solid var(--red);
+    box-shadow: 0 0 5px var(--red); /* Це додасть тінь червоного кольору */
+}
+
+  
+.buttons-orange{
+    background-color: var(--teracot);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin: 0px;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.3s;
+  }
+  
+  .buttons-orange:hover {
+    background-color: var(--dark-teracot);
+  }
